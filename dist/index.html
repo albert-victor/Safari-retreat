@@ -13,7 +13,8 @@
     (function () {
       try {
         var t = localStorage.getItem('sbr-theme');
-        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.setAttribute('data-theme', 'light');
       } catch (e) {}
     })();
   </script>
@@ -109,6 +110,8 @@
     }
   }
   </script>
+  <script>document.documentElement.classList.add('sbr-loading');</script>
+  <link rel="stylesheet" href="../css/site-loader.css">
 </head>
 <body>
             <!-- Google Tag Manager (noscript) -->
@@ -4758,5 +4761,6 @@
   <script src="js/site-config.js" defer></script>
   <script src="js/experiences-showcase.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="../js/site-loader.js"></script>
 </body>
 </html>

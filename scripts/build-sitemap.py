@@ -11,12 +11,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "data" / "site-config.json"
 OUT = ROOT / "sitemap.xml"
 
-SKIP_DIRS = {"scripts", "data", "vendor", "node_modules", ".git", ".cursor"}
+SKIP_DIRS = {"scripts", "data", "vendor", "node_modules", ".git", ".cursor", "dist"}
 SKIP_FILES = {"404.html"}
 
 PRIORITY = {
     "index.html": 1.0,
     "about.html": 0.8,
+    "gallery.html": 0.85,
     "kenya.html": 0.9,
     "uganda.html": 0.9,
     "rwanda.html": 0.9,

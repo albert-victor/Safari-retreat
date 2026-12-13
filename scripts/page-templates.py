@@ -156,6 +156,7 @@ def destination_back_link(d: dict) -> tuple[str, str]:
 def nav_html(prefix: str = "../", active: str = "circuits", kenya_active: bool = False) -> str:
     circuits_active = ' active' if active in ("circuits", "kenya", "uganda", "rwanda") else ""
     about_active = ' active' if active == "about" else ""
+    gallery_active = ' active' if active == "gallery" else ""
     safaris_active = ' active' if active == "safaris" else ""
     accommodation_active = ' active' if active == "accommodation" else ""
     circuit_prefix = f"{prefix}circuits/"
@@ -193,7 +194,7 @@ def nav_html(prefix: str = "../", active: str = "circuits", kenya_active: bool =
             </ul>
           </li>
           <li><a href="{accommodation_href}" class="navbar__link{accommodation_active}">Accommodation</a></li>
-          <li><a href="{prefix}index.html#gallery" class="navbar__link">Gallery</a></li>
+          <li><a href="{prefix}gallery.html" class="navbar__link{gallery_active}">Gallery</a></li>
         </ul>
       </nav>
       <div class="navbar__tools">
@@ -254,7 +255,7 @@ def nav_html(prefix: str = "../", active: str = "circuits", kenya_active: bool =
             </div>
           </li>
           <li><a href="{accommodation_href}" class="mobile-menu__link">Accommodation</a></li>
-          <li><a href="{prefix}index.html#gallery" class="mobile-menu__link">Gallery</a></li>
+          <li><a href="{prefix}gallery.html" class="mobile-menu__link{gallery_active}">Gallery</a></li>
         </ul>
       </nav>
       <a href="{prefix}index.html#bookingForm" class="btn btn--primary mobile-menu__cta">Book Your Safari</a>
@@ -317,10 +318,13 @@ def head_block(title: str, description: str, css_prefix: str, canonical_path: st
     (function () {{
       try {{
         var t = localStorage.getItem('sbr-theme');
-        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.setAttribute('data-theme', 'light');
       }} catch (e) {{}}
     }})();
   </script>
+  <script>document.documentElement.classList.add('sbr-loading');</script>
+  <link rel="stylesheet" href="{css_prefix}css/site-loader.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content="{desc}">{seo}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Entrance demo — bars loader | SBR</title>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="css/demo-entrance.css">
+</head>
+<body class="ent-demo">
+  <div class="ent-demo__top">
+    <a href="demo-loading-cta.html" class="ent-demo__back">← Rudi kwa gradients</a>
+    <h1>Equalizer bars + jinsi tovuti inaingia</h1>
+    <p>Chagua mojawapo ya <strong>3 entrance styles</strong>, bofya <strong>Cheza fullscreen</strong> kwenye kisanduku, au jaribu kwenye ukurasa wa mwanzo (<a href="index.html">index</a>) — reload baada ya kuchagua.</p>
+    <div class="ent-demo__choices" id="entranceChoices">
+      <button type="button" data-entrance="rise" class="is-active">1 · Page inapanda juu</button>
+      <button type="button" data-entrance="drop">2 · Page inashuka chini</button>
+      <button type="button" data-entrance="fade">3 · Fade tu</button>
+      <button type="button" class="ent-demo__play" id="playStage">Cheza kwenye kisanduku</button>
+    </div>
+    <div class="ent-demo__pick">
+      <button type="button" id="saveEntrance">Tumia hii kwenye tovuti kuu</button>
+    </div>
+  </div>
+
+  <div class="ent-stage-wrap">
+    <div class="ent-stage" id="stage">
+      <div class="ent-stage__site is-hidden" id="stageSite">
+        <div class="ent-stage__mock-nav">
+          <span>SAFARI &amp; BUSH</span>
+          <span>MENU</span>
+        </div>
+        <div class="ent-stage__mock-hero">
+          <h2>Discover Tanzania</h2>
+          <p>Mfano wa hero baada ya loading — bars zimeondoka.</p>
+          <span class="ent-stage__mock-cta">Plan Your Safari</span>
+        </div>
+      </div>
+      <div class="ent-stage__loader" id="stageLoader" hidden>
+        <div class="ld-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+    <p class="ent-demo__note" id="entNote">Loader: overlay nyeupe + bars → kisha overlay inaondoka na mfumo wa juu/chini/fade.</p>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = 'sbr-site-entrance';
+      var entrance = 'rise';
+      try {
+        var saved = localStorage.getItem(KEY);
+        if (saved === 'rise' || saved === 'drop' || saved === 'fade') entrance = saved;
+      } catch (e) {}
+
+      var choices = document.getElementById('entranceChoices');
+      var stageSite = document.getElementById('stageSite');
+      var stageLoader = document.getElementById('stageLoader');
+      var entNote = document.getElementById('entNote');
+      var playing = false;
+
+      function syncButtons() {
+        choices.querySelectorAll('[data-entrance]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-entrance') === entrance);
+        });
+        var labels = {
+          rise: 'Overlay inapanda juu · ukurasa unapanda kutoka chini',
+          drop: 'Overlay inashuka chini · ukurasa unashuka kutoka juu',
+          fade: 'Overlay fade · ukurasa fade ndani'
+        };
+        entNote.textContent = labels[entrance] || '';
+      }
+
+      choices.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-entrance]');
+        if (!btn) return;
+        entrance = btn.getAttribute('data-entrance');
+        syncButtons();
+      });
+
+      document.getElementById('saveEntrance').addEventListener('click', function () {
+        try {
+          localStorage.setItem(KEY, entrance);
+          sessionStorage.removeItem('sbr-loader-session-done');
+        } catch (e) {}
+        alert('Imesave: entrance "' + entrance + '". Fungua index.html na refresh (au tab mpya) kuona bars + entrance.');
+      });
+
+      function playStage() {
+        if (playing) return;
+        playing = true;
+        stageSite.className = 'ent-stage__site is-hidden';
+        stageLoader.hidden = false;
+        stageLoader.className = 'ent-stage__loader';
+
+        window.setTimeout(function () {
+          stageLoader.classList.add('is-exit-' + entrance);
+          stageSite.className = 'ent-stage__site enter-' + entrance;
+          window.setTimeout(function () {
+            stageLoader.hidden = true;
+            stageLoader.className = 'ent-stage__loader';
+            playing = false;
+          }, 950);
+        }, 1600);
+      }
+
+      document.getElementById('playStage').addEventListener('click', playStage);
+
+      function playFullscreen() {
+        var overlay = document.createElement('div');
+        overlay.className = 'ent-stage__loader';
+        overlay.style.position = 'fixed';
+        overlay.style.inset = '0';
+        overlay.style.zIndex = '99999';
+        overlay.innerHTML =
+          '<div class="ld-bars"><span></span><span></span><span></span><span></span><span></span></div>';
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+
+        window.setTimeout(function () {
+          overlay.classList.add('is-exit-' + entrance);
+          document.body.style.overflow = '';
+          window.setTimeout(function () { overlay.remove(); }, 950);
+        }, 1600);
+      }
+
+      var fsBtn = document.createElement('button');
+      fsBtn.type = 'button';
+      fsBtn.className = 'ent-demo__play';
+      fsBtn.textContent = 'Cheza fullscreen (skrini nzima)';
+      fsBtn.style.marginLeft = '0.5rem';
+      fsBtn.addEventListener('click', playFullscreen);
+      choices.appendChild(fsBtn);
+
+      syncButtons();
+      playStage();
+    })();
+  </script>
+</body>
+</html>

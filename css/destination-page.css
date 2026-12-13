@@ -193,6 +193,19 @@
   background: var(--bg-card);
 }
 
+[data-theme="light"] .navbar--solid .navbar__search-toggle {
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme="light"] .navbar--solid .navbar__search-toggle:hover,
+[data-theme="light"] .navbar--solid .navbar__search-toggle:focus-visible {
+  color: var(--primary-gold-dark);
+  background: transparent;
+}
+
 /* Light mode - brighter hero grade + lighter overlay */
 [data-theme="light"] .dest-page__hero-img {
   filter: sepia(0.04) saturate(1.14) contrast(1.03) brightness(1.02);
@@ -1081,7 +1094,15 @@
 }
 
 .about-gallery__item:hover img {
-  transform: scale(1.03);
+  transform: scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-gallery__item:hover img,
+  .gallery-page__card:hover img,
+  .about-moments__item:hover img {
+    transform: none;
+  }
 }
 
 .about-gallery__pagination {
@@ -1175,14 +1196,14 @@
 .about-moments__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.65rem;
-  max-width: 720px;
-  margin-inline: auto;
+  gap: 0.85rem;
+  max-width: 920px;
+  margin-inline: 0;
 }
 
 .about-moments__item {
   margin: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background: var(--surface-elevated, var(--bg-card));
@@ -1197,14 +1218,68 @@
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 110px;
+  min-height: 160px;
   object-fit: cover;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   transition: transform 0.45s ease;
 }
 
 .about-moments__item:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
+}
+
+/* Gallery page: match Life on Safari / Wildlife card scale */
+.gallery-page .about-moments__grid {
+  max-width: 920px;
+  gap: 0.85rem;
+}
+
+.gallery-page .about-moments__item img {
+  min-height: 180px;
+  aspect-ratio: 4 / 3;
+}
+
+/* Moments collage: one featured (woman/photographer) tile larger in same grid */
+.about-moments__grid--collage {
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(140px, auto);
+  gap: 0.85rem;
+  max-width: 920px;
+}
+
+.about-moments__item--featured {
+  grid-column: 1 / -1;
+}
+
+.about-moments__item--featured img {
+  min-height: 220px;
+  aspect-ratio: 16 / 10;
+  object-position: center;
+}
+
+@media (min-width: 768px) {
+  .about-moments__grid--collage {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(160px, 1fr);
+  }
+
+  .about-moments__item--featured {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+
+  .about-moments__item--featured,
+  .about-moments__item--featured .about-moments__frame {
+    height: 100%;
+  }
+
+  .about-moments__item--featured img {
+    height: 100%;
+    min-height: 340px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+  }
 }
 
 [data-theme="light"] .about-page__main-img {
@@ -1246,8 +1321,248 @@
     gap: 1rem;
   }
 
-  .about-moments__grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0.75rem;
+  .about-gallery__grid--wide {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 960px;
+    gap: 0.85rem;
+  }
+
+  .gallery-page__life .about-gallery__grid--wide {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 920px;
+    gap: 0.85rem;
+  }
+
+  .about-moments__grid:not(.about-moments__grid--collage) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+
+  .about-moments__item img {
+    min-height: 180px;
+  }
+
+  .gallery-page .about-moments__item:not(.about-moments__item--featured) img {
+    min-height: 200px;
+  }
+}
+
+/* Standalone gallery page */
+.gallery-page__intro {
+  padding-block: calc(var(--navbar-height) + var(--space-2xl)) var(--space-xl);
+}
+
+.gallery-page__intro-inner {
+  max-width: 720px;
+}
+
+.gallery-page__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  color: var(--text-heading);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.gallery-page__lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-lg);
+}
+
+.gallery-page__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.gallery-page__jump a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-page__jump a:hover {
+  color: var(--primary-gold);
+  border-color: rgba(198, 161, 91, 0.45);
+}
+
+.gallery-page__life .about-page__gallery-head,
+.gallery-page__life .about-gallery__pagination {
+  max-width: 920px;
+}
+
+.gallery-page__life .about-gallery__item img {
+  min-height: 150px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-gallery__item--focus-top img {
+  object-position: center top;
+}
+
+/* Tall group / portrait: keep faces in frame (crop sky, not heads) */
+.about-gallery__item--focus-subjects img {
+  object-position: center 72%;
+}
+
+.gallery-page__life-grid {
+  max-width: 920px;
+}
+
+@media (min-width: 768px) {
+  .gallery-page__life .about-gallery__item img {
+    min-height: 180px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-page__life .about-gallery__item img {
+    min-height: 200px;
+  }
+}
+
+.gallery-page__section {
+  padding-block: var(--space-2xl) var(--space-3xl);
+}
+
+.gallery-page__section--alt {
+  background: linear-gradient(180deg, rgba(198, 161, 91, 0.04) 0%, transparent 100%);
+}
+
+.gallery-page__section-head {
+  max-width: 640px;
+  margin-bottom: var(--space-xl);
+}
+
+.gallery-page__section-lead {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0.5rem 0 0;
+}
+
+.gallery-page__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  max-width: 1040px;
+}
+
+.gallery-page__grid--large {
+  gap: 1.25rem;
+}
+
+.gallery-page__grid--showcase {
+  gap: 0.85rem;
+  max-width: 1100px;
+}
+
+.gallery-page__card {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.gallery-page__card-frame {
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.gallery-page__card img {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-page__card:hover img {
+  transform: scale(1.015);
+}
+
+.gallery-page__card-label {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: none;
+  max-width: calc(100% - 1.5rem);
+}
+
+.gallery-page__grid--showcase .gallery-page__card-frame,
+.gallery-page__grid--showcase .gallery-page__card img {
+  min-height: 140px;
+  aspect-ratio: 1 / 1;
+}
+
+.gallery-page__grid--showcase .gallery-page__card-label {
+  font-size: 0.6875rem;
+  left: 0.55rem;
+  bottom: 0.55rem;
+}
+
+@media (min-width: 640px) {
+  .gallery-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+
+  .gallery-page__grid--showcase {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+  }
+
+  .gallery-page__card-frame,
+  .gallery-page__card img {
+    min-height: 190px;
+  }
+
+  .gallery-page__grid--showcase .gallery-page__card-frame,
+  .gallery-page__grid--showcase .gallery-page__card img {
+    min-height: 140px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-page__grid,
+  .gallery-page__grid--large {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 960px;
+  }
+
+  .gallery-page__grid--showcase {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+    max-width: 960px;
+  }
+
+  .gallery-page__card-frame,
+  .gallery-page__card img {
+    min-height: 200px;
+  }
+
+  .gallery-page__grid--showcase .gallery-page__card-frame,
+  .gallery-page__grid--showcase .gallery-page__card img {
+    min-height: 150px;
   }
 }

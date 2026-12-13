@@ -1003,7 +1003,7 @@
     if (!root) return;
 
     const items = Array.from(root.querySelectorAll('.about-gallery__item'));
-    const perPage = 5;
+    const perPage = Math.max(1, parseInt(root.getAttribute('data-per-page') || '5', 10) || 5);
     const totalPages = Math.max(1, Math.ceil(items.length / perPage));
     let page = 1;
 
@@ -1456,7 +1456,7 @@
     ].filter(Boolean);
 
     function getTheme() {
-      return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     }
 
     function applyTheme(theme, persist, animateBulb) {
@@ -1465,7 +1465,7 @@
       if (isLight) {
         root.setAttribute('data-theme', 'light');
       } else {
-        root.removeAttribute('data-theme');
+        root.setAttribute('data-theme', 'dark');
       }
 
       toggles.forEach((btn) => {
@@ -1491,12 +1491,14 @@
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'light') {
+      if (saved === 'dark') {
+        applyTheme('dark', false);
+      } else {
         applyTheme('light', false);
-      } else if (!saved && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        /* dark remains default - only explicit saved light applies */
       }
-    } catch (e) { /* ignore */ }
+    } catch (e) {
+      applyTheme('light', false);
+    }
 
     toggles.forEach((btn) => {
       btn.addEventListener('click', () => {

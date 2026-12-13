@@ -1,4 +1,4 @@
-/* Theme - dark default, premium light mode */
+/* Theme - light default (data-theme=light), optional dark mode */
 
 html,
 body {
@@ -82,13 +82,17 @@ body {
 }
 
 [data-theme="light"] body {
-  background-color: var(--bg-body);
   color: var(--text-primary);
+  background-color: var(--bg-body);
+  background-image:
+    radial-gradient(ellipse 110% 70% at 50% -15%, rgba(201, 146, 46, 0.045) 0%, transparent 52%),
+    linear-gradient(175deg, #FFFFFF 0%, #FDFCFB 38%, #F8F7F4 100%);
+  background-attachment: fixed;
 }
 
 [data-theme="light"] .hero .hero__title {
   color: var(--white);
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.32);
 }
 
 [data-theme="light"] .hero .hero__title em {
@@ -123,6 +127,19 @@ body {
   border-color: rgba(255, 255, 255, 0.28);
   background: rgba(15, 17, 21, 0.22);
   box-shadow: none;
+}
+
+[data-theme="light"] .navbar:not(.navbar--scrolled) .navbar__search-toggle {
+  color: rgba(255, 255, 255, 0.92);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme="light"] .navbar:not(.navbar--scrolled) .navbar__search-toggle:hover,
+[data-theme="light"] .navbar:not(.navbar--scrolled) .navbar__search-toggle:focus-visible {
+  color: var(--white);
+  background: transparent;
 }
 
 [data-theme="light"] .navbar__logo-mark,
@@ -171,16 +188,20 @@ body {
 }
 
 [data-theme="light"] .navbar__search-toggle {
-  color: var(--text-muted);
-  border-color: var(--border-subtle);
+  color: var(--text-heading);
+  border: none;
   background: transparent;
+  box-shadow: none;
 }
 
 [data-theme="light"] .navbar__search-toggle:hover,
 [data-theme="light"] .navbar__search-toggle:focus-visible {
   color: var(--primary-gold-dark);
-  border-color: rgba(201, 146, 46, 0.35);
-  background: rgba(201, 146, 46, 0.08);
+  background: transparent;
+}
+
+[data-theme="light"] .navbar--scrolled .navbar__search-toggle {
+  color: var(--text-muted);
 }
 
 [data-theme="light"] .mobile-menu__panel {
@@ -251,8 +272,12 @@ body {
 
   [data-theme="light"] .navbar__search-toggle {
     color: var(--text-heading);
-    border-color: var(--border-subtle);
+    border: none;
     background: transparent;
+  }
+
+  [data-theme="light"] .navbar:not(.navbar--scrolled) .navbar__search-toggle {
+    color: rgba(255, 255, 255, 0.92);
   }
 }
 
