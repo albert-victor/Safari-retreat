@@ -30,7 +30,8 @@
      ============================================ */
   document.addEventListener('DOMContentLoaded', init);
 
-  const REVEAL_STAGGER_SELECTORS = '.section__header, .intro-brief__inner, .experiences__header';
+  const REVEAL_STAGGER_SELECTORS =
+    '.section__header, .intro-brief__inner, .experiences__header, .gallery-page__section-head, .about-page__moments-head, .about-page__gallery-head, .about-page__story-copy, .about-page__values-head';
   const REVEAL_SELECTORS = [
     '.destination-card',
     '.exp-showcase',
@@ -46,7 +47,18 @@
     '.testimonials__countries',
     '.contact__form',
     '.contact__info',
-    '.footer__cert-badge'
+    '.footer__cert-badge',
+    '.gallery-page__intro-inner',
+    '.gallery-page__grid',
+    '.gallery-page__birds-more',
+    '.about-moments__grid',
+    '.about-page__card',
+    '.about-page__team-inner',
+    '.about-page__cta-inner',
+    '.about-page__gallery .about-gallery__grid',
+    '.dest-page__hero-copy',
+    '.dest-page__copy',
+    '.circuit-dest-card'
   ].join(',');
 
   function init() {
@@ -69,6 +81,8 @@
     initGallery();
     initLightbox();
     initAboutGallery();
+    initBirdsMore();
+    initLazyGrids();
     initBookingForm();
     initContactLinks();
     initSmoothScroll();
@@ -998,6 +1012,16 @@
   /* ============================================
      ABOUT PAGE GALLERY PAGINATION
      ============================================ */
+  function hydrateDeferredImages(root) {
+    if (!root) return;
+    root.querySelectorAll('img[data-src]').forEach((img) => {
+      const src = img.getAttribute('data-src');
+      if (!src) return;
+      img.setAttribute('src', src);
+      img.removeAttribute('data-src');
+    });
+  }
+
   function initAboutGallery() {
     const root = document.getElementById('aboutGallery');
     if (!root) return;
@@ -1007,7 +1031,6 @@
     const totalPages = Math.max(1, Math.ceil(items.length / perPage));
     let page = 1;
 
-    const grid = root.querySelector('.about-gallery__grid');
     const prevBtn = root.querySelector('[data-about-gallery-prev]');
     const nextBtn = root.querySelector('[data-about-gallery-next]');
     const pagesEl = root.querySelector('.about-gallery__pages');
@@ -1035,6 +1058,7 @@
         const visible = index >= start && index < start + perPage;
         item.hidden = !visible;
         item.classList.toggle('about-gallery__item--visible', visible);
+        if (visible) hydrateDeferredImages(item);
       });
       if (prevBtn) prevBtn.disabled = page <= 1;
       if (nextBtn) nextBtn.disabled = page >= totalPages;
@@ -1052,6 +1076,42 @@
     }
 
     goToPage(1);
+  }
+
+  function initBirdsMore() {
+    const btn = document.querySelector('[data-birds-more]');
+    if (!btn) return;
+    const wrap = btn.closest('.gallery-page__birds-more');
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gallery-page__card--birds-extra').forEach((card) => {
+        card.hidden = false;
+        hydrateDeferredImages(card);
+      });
+      if (wrap) wrap.hidden = true;
+    });
+  }
+
+  function initLazyGrids() {
+    const grids = document.querySelectorAll('[data-lazy-grid]');
+    if (!grids.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      grids.forEach((grid) => hydrateDeferredImages(grid));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          hydrateDeferredImages(entry.target);
+          io.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '200px 0px', threshold: 0.01 }
+    );
+
+    grids.forEach((grid) => io.observe(grid));
   }
 
   /* ============================================
@@ -1408,7 +1468,7 @@
     staggerParents.forEach((parent) => {
       parent.classList.add('reveal-stagger');
       Array.from(parent.children).forEach((child, i) => {
-        child.style.setProperty('--reveal-delay', `${i * 0.07}s`);
+        child.style.setProperty('--reveal-delay', `${0.1 + i * 0.12}s`);
       });
     });
 
@@ -1419,22 +1479,32 @@
       return;
     }
 
+    function showReveal(el) {
+      // Double rAF so first paint keeps opacity:0, then transition runs
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.classList.add('is-visible');
+        });
+      });
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
+          showReveal(entry.target);
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 }
     );
 
     function mount(el) {
       if (el.classList.contains('hidden')) return;
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
-        el.classList.add('is-visible');
+      // Only auto-show if clearly already on screen at first paint
+      if (rect.top < window.innerHeight * 0.82 && rect.bottom > 40 && rect.top > -20) {
+        showReveal(el);
       } else {
         observer.observe(el);
       }

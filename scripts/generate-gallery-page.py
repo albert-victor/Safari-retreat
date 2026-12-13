@@ -33,19 +33,20 @@ MOMENTS_ITEM_RE = re.compile(
     re.I,
 )
 
+# Prefer opt WebP (~50–200KB) so Landscapes/Camps do not stall the gallery
 LANDSCAPES = [
-    ("assets/images/tarangire.jpg", "Sunset baobab savanna in Tarangire National Park", "Tarangire Savanna"),
-    ("assets/images/baobab-trees-ruaha.jpg", "Ancient baobab trees in Ruaha National Park", "Ruaha · Baobabs"),
-    ("assets/images/cropMount-Kilimanjaro.jpg", "Mount Kilimanjaro above the savanna", "Mount Kilimanjaro"),
-    ("assets/images/baloon%20safari.jpg", "Hot air balloons at sunrise over Serengeti", "Balloon Safari"),
-    ("assets/images/beach2.jpg", "Zanzibar beach and turquoise Indian Ocean", "Zanzibar Coast"),
-    ("assets/images/nature2.jpg", "Serengeti plains at golden hour", "Serengeti Plains"),
-    ("assets/images/ngorongoro.jpg", "Ngorongoro Crater rim and caldera floor", "Ngorongoro Crater"),
-    ("assets/images/serengeti3.jpg", "Endless Serengeti grasslands", "Serengeti Grasslands"),
+    ("assets/images/opt/tarangire-800.webp", "Sunset baobab savanna in Tarangire National Park", "Tarangire Savanna"),
+    ("assets/images/opt/baobab-trees-ruaha-800.webp", "Ancient baobab trees in Ruaha National Park", "Ruaha · Baobabs"),
+    ("assets/images/opt/cropmount-kilimanjaro-800.webp", "Mount Kilimanjaro above the savanna", "Mount Kilimanjaro"),
+    ("assets/images/opt/baloon-safari-800.webp", "Hot air balloons at sunrise over Serengeti", "Balloon Safari"),
+    ("assets/images/opt/beach2-800.webp", "Zanzibar beach and turquoise Indian Ocean", "Zanzibar Coast"),
+    ("assets/images/opt/nature2-800.webp", "Serengeti plains at golden hour", "Serengeti Plains"),
+    ("assets/images/opt/ngorongoro-800.webp", "Ngorongoro Crater rim and caldera floor", "Ngorongoro Crater"),
+    ("assets/images/opt/serengeti3-800.webp", "Endless Serengeti grasslands", "Serengeti Grasslands"),
 ]
 
 CAMPS = [
-    ("assets/images/baloon2.jpg", "Luxury safari tents at golden hour", "Luxury Tents"),
+    ("assets/images/opt/baloon2-800.webp", "Luxury safari tents at golden hour", "Luxury Tents"),
     ("assets/images/honeymoonsafari.jpg", "Romantic bush camp in the Tanzanian wilderness", "Bush Experience"),
     ("assets/images/tanzania-safari-lodge-hotel-1170x500.webp", "Luxury lodge overlooking the savanna", "Safari Lodge"),
     ("assets/images/masai-jumping-1024x683.webp", "Maasai warriors performing a traditional adumu jump", "Maasai Culture"),
@@ -192,26 +193,62 @@ def named_cards(
     return cards
 
 
-def life_figure(src: str, alt: str, *, extra_class: str = "") -> str:
+LIFE_PER_PAGE = 16
+BIRDS_PREVIEW = 8  # 2 rows x 4 on desktop showcase grid
+
+
+def life_figure(src: str, alt: str, *, extra_class: str = "", defer_src: bool = False) -> str:
     item_class = "about-gallery__item"
     if extra_class:
         item_class = f"{item_class} {extra_class}"
+    if defer_src:
+        img = (
+            f'<img data-src="{src}" alt="{alt}" loading="lazy" decoding="async" '
+            f'width="900" height="600">'
+        )
+    else:
+        img = (
+            f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async" '
+            f'width="900" height="600">'
+        )
     return f"""            <figure class="{item_class}">
               <div class="about-gallery__frame">
-                <img src="{src}" alt="{alt}" loading="lazy" decoding="async" width="900" height="600">
+                {img}
                 <span class="card-golden-overlay" aria-hidden="true"></span>
               </div>
             </figure>
 """
 
 
-def card(src: str, alt: str, label: str = "") -> str:
+def card(
+    src: str,
+    alt: str,
+    label: str = "",
+    *,
+    extra_class: str = "",
+    hidden: bool = False,
+    defer_src: bool = False,
+) -> str:
     label_html = ""
     if label:
         label_html = f'\n                <span class="gallery-page__card-label">{label}</span>'
-    return f"""            <article class="gallery-page__card">
+    classes = "gallery-page__card"
+    if extra_class:
+        classes = f"{classes} {extra_class}"
+    hidden_attr = " hidden" if hidden else ""
+    if defer_src:
+        img = (
+            f'<img data-src="{src}" alt="{alt}" loading="lazy" decoding="async" '
+            f'width="900" height="600">'
+        )
+    else:
+        img = (
+            f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async" '
+            f'width="900" height="600">'
+        )
+    return f"""            <article class="{classes}"{hidden_attr}>
               <div class="gallery-page__card-frame">
-                <img src="{src}" alt="{alt}" loading="lazy" decoding="async" width="900" height="600">
+                {img}
                 <span class="card-golden-overlay" aria-hidden="true"></span>{label_html}
               </div>
             </article>
@@ -220,6 +257,43 @@ def card(src: str, alt: str, label: str = "") -> str:
 
 def section_grid(items: list[tuple[str, str, str]]) -> str:
     return "".join(card(*item) for item in items)
+
+
+def birds_section(items: list[tuple[str, str, str]]) -> str:
+    if not items:
+        return ""
+    preview = items[:BIRDS_PREVIEW]
+    extra = items[BIRDS_PREVIEW:]
+    cards = "".join(card(*item) for item in preview)
+    if extra:
+        cards += "".join(
+            card(*item, extra_class="gallery-page__card--birds-extra", hidden=True, defer_src=True)
+            for item in extra
+        )
+    more = ""
+    if extra:
+        more = f"""
+          <div class="gallery-page__birds-more">
+            <button type="button" class="btn btn--outline gallery-page__birds-btn" data-birds-more>
+              View all birds <span aria-hidden="true">({len(items)})</span>
+            </button>
+          </div>
+"""
+    return f"""
+      <section class="gallery-page__section section gallery-page__section--alt" id="birds" aria-labelledby="birds-heading">
+        <div class="container">
+          <header class="gallery-page__section-head">
+            <p class="section__eyebrow">Birdlife</p>
+            <h2 class="about-page__values-title about-page__values-title--left" id="birds-heading">Birds</h2>
+            <p class="gallery-page__section-lead">Species photographed in the field - names match each photo.</p>
+          </header>
+          <div class="gallery-page__grid gallery-page__grid--showcase" data-birds-grid>
+{cards}
+          </div>
+{more}
+        </div>
+      </section>
+"""
 
 
 def highlight_section(
@@ -232,10 +306,15 @@ def highlight_section(
     *,
     alt: bool = False,
     grid_class: str = "gallery-page__grid gallery-page__grid--large",
+    defer_after: int = 0,
 ) -> str:
     if not items:
         return ""
     alt_class = " gallery-page__section--alt" if alt else ""
+    cards = []
+    for i, item in enumerate(items):
+        defer = defer_after > 0 and i >= defer_after
+        cards.append(card(*item, defer_src=defer))
     return f"""
       <section class="gallery-page__section section{alt_class}" id="{section_id}" aria-labelledby="{heading_id}">
         <div class="container">
@@ -244,8 +323,8 @@ def highlight_section(
             <h2 class="about-page__values-title about-page__values-title--left" id="{heading_id}">{title}</h2>
             <p class="gallery-page__section-lead">{lead}</p>
           </header>
-          <div class="{grid_class}">
-{section_grid(items)}
+          <div class="{grid_class}" data-lazy-grid>
+{"".join(cards)}
           </div>
         </div>
       </section>
@@ -262,18 +341,27 @@ def sync_about_life(life: list[tuple[str, str]]) -> None:
     if not items:
         return
     figures = []
-    for src, alt in life:
+    for i, (src, alt) in enumerate(life):
         classes = ["about-gallery__item"]
         if "about%20main%20pictures" in src.lower() or "about main pictures" in src.lower():
             classes.append("about-gallery__item--focus-subjects")
         elif "main-02" in src.lower():
             classes.append("about-gallery__item--focus-top")
         cls = " ".join(classes)
+        if i >= LIFE_PER_PAGE:
+            img = (
+                f'<img data-src="{src}" alt="{alt}" loading="lazy" decoding="async" '
+                f'width="900" height="600">'
+            )
+        else:
+            img = (
+                f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async" '
+                f'width="900" height="600">'
+            )
         figures.append(
             f'<figure class="{cls}">\n'
             f'              <div class="about-gallery__frame">\n'
-            f'                <img src="{src}" alt="{alt}" loading="lazy" decoding="async" '
-            f'width="900" height="600">\n'
+            f'                {img}\n'
             f'                <span class="card-golden-overlay" aria-hidden="true"></span>\n'
             f"              </div>\n"
             f"            </figure>"
@@ -281,19 +369,20 @@ def sync_about_life(life: list[tuple[str, str]]) -> None:
     first = text.find(items[0])
     last = text.find(items[-1]) + len(items[-1])
     text = text[:first] + "\n            ".join(figures) + text[last:]
-    if 'data-per-page="' in text[text.find("aboutGallery") : text.find("aboutGallery") + 120]:
-        text = re.sub(
-            r'(id="aboutGallery"[^>]*data-per-page=")[^"]+(")',
-            r"\g<1>16\2",
-            text,
-            count=1,
-        )
-    else:
-        text = text.replace(
-            'id="aboutGallery"',
-            'id="aboutGallery" data-per-page="16"',
-            1,
-        )
+    # Match gallery Life on Safari layout on About
+    text = re.sub(
+        r'<section class="about-page__gallery section"[^>]*id="aboutGallery"[^>]*>',
+        '<section class="about-page__gallery section gallery-page__life" id="aboutGallery" '
+        f'data-per-page="{LIFE_PER_PAGE}" aria-labelledby="about-gallery-heading">',
+        text,
+        count=1,
+    )
+    text = re.sub(
+        r'<div class="about-gallery__grid(?: about-gallery__grid--wide)?(?: gallery-page__life-grid)?">',
+        '<div class="about-gallery__grid about-gallery__grid--wide gallery-page__life-grid">',
+        text,
+        count=1,
+    )
     ABOUT.write_text(text, encoding="utf-8")
 
 
@@ -315,13 +404,15 @@ def main() -> None:
     gtm = (cfg.get("gtmContainerId") or "GTM-XXXXXXX").strip()
 
     life_bits = []
-    for src, alt in life:
+    for i, (src, alt) in enumerate(life):
         extra = ""
         if "about%20main%20pictures" in src.lower() or "about main pictures" in src.lower():
             extra = "about-gallery__item--focus-subjects"
         elif "main-02" in src.lower():
             extra = "about-gallery__item--focus-top"
-        life_bits.append(life_figure(src, alt, extra_class=extra))
+        life_bits.append(
+            life_figure(src, alt, extra_class=extra, defer_src=i >= LIFE_PER_PAGE)
+        )
     life_html = "".join(life_bits)
     moments_html = "\n".join(f"            {item}" for item in moments_items)
 
@@ -332,7 +423,7 @@ def main() -> None:
         <div class="container">
           <div class="about-page__moments-head">
             <p class="section__eyebrow">Snapshots</p>
-            <h2 class="about-page__values-title about-page__values-title--left" id="moments-heading">Moments</h2>
+            <h2 class="about-page__values-title" id="moments-heading">Moments</h2>
             <p class="about-page__moments-lead">Sunsets, camps and smiles - a few favourites from the road.</p>
           </div>
           <div class="about-moments__grid about-moments__grid--collage">
@@ -387,6 +478,7 @@ def main() -> None:
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/destination-page.css">
+  <link rel="stylesheet" href="css/reveal.css">
   <link rel="stylesheet" href="css/performance.css">
 </head>
 <body>
@@ -444,10 +536,10 @@ def main() -> None:
         </div>
       </section>
 {moments_block}
-{highlight_section("wildlife", "Big Game", "wildlife-heading", "Wildlife", "Animals photographed on safari with Safari and Bush Retreats.", wildlife)}
-{highlight_section("birds", "Birdlife", "birds-heading", "Birds", "Species photographed in the field - names match each photo.", birds, alt=True, grid_class="gallery-page__grid gallery-page__grid--showcase")}
-{highlight_section("landscapes", "Open Country", "landscapes-heading", "Landscapes", "Crater floors, baobab plains, snow peaks and soft coastlines.", LANDSCAPES)}
-{highlight_section("camps-culture", "Stay &amp; Meet", "camps-heading", "Camps &amp; Culture", "Canvas suites, lodge decks, Stone Town lanes and Maasai gatherings after the drive.", CAMPS, alt=True)}
+{highlight_section("wildlife", "Big Game", "wildlife-heading", "Wildlife", "Animals photographed on safari with Safari and Bush Retreats.", wildlife, defer_after=4)}
+{birds_section(birds)}
+{highlight_section("landscapes", "Open Country", "landscapes-heading", "Landscapes", "Crater floors, baobab plains, snow peaks and soft coastlines.", LANDSCAPES, defer_after=3)}
+{highlight_section("camps-culture", "Stay &amp; Meet", "camps-heading", "Camps &amp; Culture", "Canvas suites, lodge decks, Stone Town lanes and Maasai gatherings after the drive.", CAMPS, alt=True, defer_after=3)}
 
       <section class="about-page__cta section">
         <div class="container about-page__cta-inner">

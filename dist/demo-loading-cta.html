@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Loading & CTA Demo | Safari and Bush Retreats</title>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="css/demo-loading-cta.css?v=2">
+</head>
+<body class="demo-page">
+  <div class="demo-wrap">
+    <a href="index.html" class="demo-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Rudi kwenye tovuti</a>
+
+    <header class="demo-hero">
+      <h1>Chagua loading &amp; rangi za CTA</h1>
+      <p>Loading: <strong>equalizer bars</strong> kwenye <a href="index.html">homepage</a>. Angalia <a href="demo-entrance.html"><strong>entrance demo</strong></a> — mitindo 3 ya jinsi ukurasa unavyoingia baada ya bars.</p>
+    </header>
+
+    <section class="demo-section" aria-labelledby="exit-heading">
+      <h2 id="exit-heading">Jinsi loading inavyondoka (exit)</h2>
+      <div class="demo-exit-select" id="exitSelect">
+        <span>Exit:</span>
+        <button type="button" data-exit="curtain" class="is-active">Curtain juu</button>
+        <button type="button" data-exit="fade">Fade</button>
+        <button type="button" data-exit="iris">Iris expand</button>
+        <button type="button" data-exit="blur">Blur fade</button>
+        <button type="button" data-exit="scale">Scale zoom</button>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-labelledby="loaders-heading">
+      <h2 id="loaders-heading">Loading animations — chaguo 5</h2>
+      <p class="demo-subsection-label">Bila majina — icon / bars pekee, au &ldquo;Loading&rdquo; tu</p>
+      <div class="demo-grid demo-grid--loaders" id="loaderGrid">
+
+        <article class="demo-card" data-loader="bars">
+          <h3>1 — Equalizer bars</h3>
+          <div class="demo-preview">
+            <div class="mini-loader ld">
+              <div class="ld-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <p class="demo-card-desc">Vipande 5 vinavyocheza juu-chini — safi, generic loader.</p>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn" data-play="bars">Cheza</button>
+            <button type="button" class="demo-btn demo-btn--pick" data-pick-loader="bars">Chagua</button>
+          </div>
+        </article>
+
+        <article class="demo-card" data-loader="dots">
+          <h3>2 — Pulsing dots</h3>
+          <div class="demo-preview">
+            <div class="mini-loader ld">
+              <div class="ld-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <p class="demo-card-desc">Dots tatu — classic, lightweight.</p>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn" data-play="dots">Cheza</button>
+            <button type="button" class="demo-btn demo-btn--pick" data-pick-loader="dots">Chagua</button>
+          </div>
+        </article>
+
+        <article class="demo-card" data-loader="ring">
+          <h3>3 — Ring spinner</h3>
+          <div class="demo-preview">
+            <div class="mini-loader ld">
+              <div class="ld-ring" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="demo-card-desc">Duara pekee — hakuna maandishi.</p>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn" data-play="ring">Cheza</button>
+            <button type="button" class="demo-btn demo-btn--pick" data-pick-loader="ring">Chagua</button>
+          </div>
+        </article>
+
+        <article class="demo-card" data-loader="icon">
+          <h3>4 — Icon spin</h3>
+          <div class="demo-preview">
+            <div class="mini-loader ld">
+              <i class="fa-solid fa-circle-notch ld-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+          <p class="demo-card-desc">Icon ya Font Awesome inayozunguka — pekee yake.</p>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn" data-play="icon">Cheza</button>
+            <button type="button" class="demo-btn demo-btn--pick" data-pick-loader="icon">Chagua</button>
+          </div>
+        </article>
+
+        <article class="demo-card" data-loader="word">
+          <h3>5 — &ldquo;Loading&rdquo; + bar</h3>
+          <div class="demo-preview">
+            <div class="mini-loader ld">
+              <div class="ld-word">
+                <span class="ld-word__text">Loading<span class="ld-word__ell"><i></i><i></i><i></i></span></span>
+                <div class="ld-word__track"></div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-card-desc">Neno Loading tu (+ bar ndogo) — hakuna logo.</p>
+          <div class="demo-actions">
+            <button type="button" class="demo-btn" data-play="word">Cheza</button>
+            <button type="button" class="demo-btn demo-btn--pick" data-pick-loader="word">Chagua</button>
+          </div>
+        </article>
+      </div>
+
+      <p style="margin-top:1.25rem;font-size:0.8rem;color:var(--demo-muted);">
+        Extra (jaribu pia): <button type="button" class="demo-btn" data-play="dual">Dual ring</button>
+        <button type="button" class="demo-btn" data-play="skeleton">Skeleton bars</button>
+        — bado bila majina; chagua kwa cards 1–5 ikiwa unataka kuweka tovutini.
+      </p>
+    </section>
+
+    <section class="demo-section" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">CTA gradients — chaguo 10 (mpya)</h2>
+      <p>Rangi za dhahabu zilizoboreshwa — depth, mwangaza, na kidogo forest tone kwenye #6.</p>
+      <div class="demo-grid demo-grid--cta" id="ctaGrid">
+
+        <article class="demo-card" data-cta="1">
+          <h3>#1 — Rich diagonal</h3>
+          <button type="button" class="demo-cta-sample demo-cta--1">Plan Your Safari</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="1">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="2">
+          <h3>#2 — Linen light</h3>
+          <button type="button" class="demo-cta-sample demo-cta--2">Enquire Now</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="2">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="3">
+          <h3>#3 — Gold sweep</h3>
+          <button type="button" class="demo-cta-sample demo-cta--3">View Packages</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="3">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="4">
+          <h3>#4 — Soft spotlight</h3>
+          <button type="button" class="demo-cta-sample demo-cta--4">Book a Retreat</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="4">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="5">
+          <h3>#5 — Deep base</h3>
+          <button type="button" class="demo-cta-sample demo-cta--5">Start Exploring</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="5">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="6">
+          <h3>#6 — Forest → gold (live)</h3>
+          <button type="button" class="demo-cta-sample demo-cta--6">Discover Tanzania</button>
+          <p class="demo-card-desc">Imewekwa sasa kwenye <code>.btn--primary</code> tovutini.</p>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="6">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="7">
+          <h3>#7 — Warm amber</h3>
+          <button type="button" class="demo-cta-sample demo-cta--7">Get a Quote</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="7">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="8">
+          <h3>#8 — Polished edge</h3>
+          <button type="button" class="demo-cta-sample demo-cta--8">Contact Us</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="8">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="9">
+          <h3>#9 — Living shimmer</h3>
+          <button type="button" class="demo-cta-sample demo-cta--9">Explore Safaris</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="9">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="10">
+          <h3>#10 — Multi-tone gold</h3>
+          <button type="button" class="demo-cta-sample demo-cta--10">View Destinations</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="10">Chagua</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="demo-section" aria-labelledby="forest-cta-heading">
+      <h2 id="forest-cta-heading">Forest + dhahabu — kama #6 (zingine 4)</h2>
+      <p>Dhahabu ya sasa bado iko; forest green ni <strong>nyongeza</strong>, si badala ya gold.</p>
+      <div class="demo-grid demo-grid--cta" id="forestCtaGrid">
+
+        <article class="demo-card" data-cta="11">
+          <h3>#11 — Deep forest sweep</h3>
+          <button type="button" class="demo-cta-sample demo-cta--11">Plan Safari</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="11">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="12">
+          <h3>#12 — Green edges, gold band</h3>
+          <button type="button" class="demo-cta-sample demo-cta--12">Enquire</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="12">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="13">
+          <h3>#13 — Corner forest glow</h3>
+          <button type="button" class="demo-cta-sample demo-cta--13">View Packages</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="13">Chagua</button>
+        </article>
+
+        <article class="demo-card" data-cta="14">
+          <h3>#14 — Gold flash, forest base</h3>
+          <button type="button" class="demo-cta-sample demo-cta--14">Book Now</button>
+          <button type="button" class="demo-btn demo-btn--pick" data-pick-cta="14">Chagua</button>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="demo-selection-bar" id="selectionBar" aria-live="polite">
+    <strong>Chaguo lako:</strong>
+    <span id="selectionText">Bado huajachagua — jaribu animations na gradients hapo juu.</span>
+  </div>
+
+  <script>
+    (function () {
+      var KEYS = {
+        loader: 'sbr-demo-loading',
+        exit: 'sbr-demo-loading-exit',
+        cta: 'sbr-demo-cta-gradient'
+      };
+
+      var OLD_LOADERS = ['horizon', 'compass', 'paw', 'shimmer', 'acacia'];
+      var savedLoader = localStorage.getItem(KEYS.loader) || '';
+      if (OLD_LOADERS.indexOf(savedLoader) !== -1) {
+        savedLoader = '';
+        try { localStorage.removeItem(KEYS.loader); } catch (e) {}
+      }
+
+      var state = {
+        loader: savedLoader,
+        exit: localStorage.getItem(KEYS.exit) || 'curtain',
+        cta: localStorage.getItem(KEYS.cta) || ''
+      };
+
+      var exitSelect = document.getElementById('exitSelect');
+      var selectionText = document.getElementById('selectionText');
+
+      function labelLoader(id) {
+        var map = {
+          bars: '1 — Equalizer bars',
+          dots: '2 — Pulsing dots',
+          ring: '3 — Ring spinner',
+          icon: '4 — Icon spin',
+          word: '5 — Loading + bar',
+          dual: 'Extra — Dual ring',
+          skeleton: 'Extra — Skeleton bars'
+        };
+        return map[id] || id;
+      }
+
+      function labelExit(id) {
+        var map = {
+          curtain: 'Curtain juu',
+          fade: 'Fade',
+          iris: 'Iris expand',
+          blur: 'Blur fade',
+          scale: 'Scale zoom'
+        };
+        return map[id] || id;
+      }
+
+      var ctaLabels = {
+        '6': 'CTA #6 (forest → gold, live)',
+        '11': 'CTA #11 deep forest',
+        '12': 'CTA #12 green edges',
+        '13': 'CTA #13 corner forest',
+        '14': 'CTA #14 gold flash'
+      };
+
+      function labelCta(id) {
+        return id ? (ctaLabels[id] || 'CTA #' + id) : '';
+      }
+
+      function refreshUI() {
+        document.querySelectorAll('[data-loader]').forEach(function (card) {
+          card.classList.toggle('demo-card--selected', card.getAttribute('data-loader') === state.loader);
+        });
+        document.querySelectorAll('[data-cta]').forEach(function (card) {
+          card.classList.toggle('demo-card--selected', card.getAttribute('data-cta') === state.cta);
+        });
+        exitSelect.querySelectorAll('button').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-exit') === state.exit);
+        });
+
+        var parts = [];
+        if (state.loader) parts.push('Loading: ' + labelLoader(state.loader));
+        if (state.exit) parts.push('Exit: ' + labelExit(state.exit));
+        if (state.cta) parts.push(labelCta(state.cta));
+        selectionText.textContent = parts.length
+          ? parts.join(' · ') + ' — niambie niziweke kwenye tovuti kuu.'
+          : 'Bado huajachagua — jaribu animations na gradients hapo juu.';
+      }
+
+      exitSelect.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-exit]');
+        if (!btn) return;
+        state.exit = btn.getAttribute('data-exit');
+        try { localStorage.setItem(KEYS.exit, state.exit); } catch (err) {}
+        refreshUI();
+      });
+
+      document.querySelectorAll('[data-pick-loader]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.loader = btn.getAttribute('data-pick-loader');
+          try { localStorage.setItem(KEYS.loader, state.loader); } catch (err) {}
+          refreshUI();
+        });
+      });
+
+      document.querySelectorAll('[data-pick-cta]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cta = btn.getAttribute('data-pick-cta');
+          try { localStorage.setItem(KEYS.cta, state.cta); } catch (err) {}
+          refreshUI();
+        });
+      });
+
+      function loaderMarkup(type) {
+        if (type === 'bars') {
+          return '<div class="ld ld-bars ld-bars--fs"><span></span><span></span><span></span><span></span><span></span></div>';
+        }
+        if (type === 'dots') {
+          return '<div class="ld ld-dots ld-dots--fs"><span></span><span></span><span></span></div>';
+        }
+        if (type === 'ring') {
+          return '<div class="ld ld-ring ld-ring--fs" role="presentation"></div>';
+        }
+        if (type === 'icon') {
+          return '<i class="fa-solid fa-circle-notch ld-icon ld-icon--fs" aria-hidden="true"></i>';
+        }
+        if (type === 'word') {
+          return '<div class="ld ld-word">' +
+            '<span class="ld-word__text ld-word__text--fs">Loading<span class="ld-word__ell"><i></i><i></i><i></i></span></span>' +
+            '<div class="ld-word__track ld-word__track--fs"></div></div>';
+        }
+        if (type === 'dual') {
+          return '<div class="ld ld-dual ld-dual--fs">' +
+            '<span class="ld-dual__outer"></span><span class="ld-dual__inner"></span></div>';
+        }
+        if (type === 'skeleton') {
+          return '<div class="ld ld-skeleton ld-skeleton--fs"><span></span><span></span><span></span></div>';
+        }
+        return '<div class="ld ld-ring ld-ring--fs"></div>';
+      }
+
+      function playLoader(type) {
+        var existing = document.getElementById('sbrLoaderFs');
+        if (existing) existing.remove();
+
+        var overlay = document.createElement('div');
+        overlay.id = 'sbrLoaderFs';
+        overlay.className = 'sbr-loader-fs';
+        overlay.setAttribute('role', 'status');
+        overlay.setAttribute('aria-live', 'polite');
+        overlay.setAttribute('aria-label', type === 'word' ? 'Loading' : 'Please wait');
+        overlay.innerHTML = '<div class="sbr-loader-fs__inner">' + loaderMarkup(type) + '</div>';
+        document.body.appendChild(overlay);
+
+        window.setTimeout(function () {
+          overlay.classList.add('is-exiting', 'exit-' + state.exit);
+          window.setTimeout(function () { overlay.remove(); }, 950);
+        }, 2000);
+      }
+
+      document.querySelectorAll('[data-play]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          playLoader(btn.getAttribute('data-play'));
+        });
+      });
+
+      refreshUI();
+    })();
+  </script>
+</body>
+</html>

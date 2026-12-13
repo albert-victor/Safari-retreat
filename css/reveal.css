@@ -1,10 +1,11 @@
-/* Selcom-style: emerge from below on scroll */
+/* Scroll reveal: emerge from below — felt, still GPU-cheap (opacity + transform only) */
 .reveal {
   opacity: 0;
-  transform: translateY(42px);
+  transform: translateY(56px);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.08s;
 }
 
 .reveal.is-visible {
@@ -14,11 +15,11 @@
 
 .reveal-stagger > * {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(52px);
   transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0s);
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0.1s);
 }
 
 .reveal-stagger.is-visible > * {

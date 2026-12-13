@@ -4,10 +4,10 @@
 (function () {
   var root = document.documentElement;
   var LOADER_KEY = 'sbr-site-loader-enabled';
-  /* One minimum from first paint; no extra wait after load (avoids white pause) */
-  var MIN_SHOW_MS = 1400;
-  var MAX_MS = 14000;
-  var EXIT_MS = 950;
+  /* Short minimum so first paint is not held for UX; still covers flash */
+  var MIN_SHOW_MS = 450;
+  var MAX_MS = 10000;
+  var EXIT_MS = 700;
 
   function barsMarkup() {
     return (

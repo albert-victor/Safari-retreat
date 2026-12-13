@@ -1003,7 +1003,7 @@
     if (!root) return;
 
     const items = Array.from(root.querySelectorAll('.about-gallery__item'));
-    const perPage = 5;
+    const perPage = Math.max(1, parseInt(root.getAttribute('data-per-page') || '5', 10) || 5);
     const totalPages = Math.max(1, Math.ceil(items.length / perPage));
     let page = 1;
 

@@ -338,6 +338,7 @@ def head_block(title: str, description: str, css_prefix: str, canonical_path: st
   <link rel="stylesheet" href="{css_prefix}css/responsive.css">
   <link rel="stylesheet" href="{css_prefix}css/theme.css">
   <link rel="stylesheet" href="{css_prefix}css/destination-page.css">
+  <link rel="stylesheet" href="{css_prefix}css/reveal.css">
   <link rel="stylesheet" href="{css_prefix}css/performance.css">"""
 
 

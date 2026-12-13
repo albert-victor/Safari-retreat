@@ -20,6 +20,24 @@ picture {
   contain-intrinsic-size: auto 600px;
 }
 
+/* Gallery page: skip off-screen section work while scrolling */
+.gallery-page__section,
+.gallery-page__life,
+.gallery-page .about-page__moments {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+.gallery-page__card,
+.gallery-page .about-gallery__item,
+.gallery-page .about-moments__item {
+  contain: layout style paint;
+}
+
+.gallery-page img {
+  content-visibility: auto;
+}
+
 .destination-card,
 .experience-card,
 .package-card,

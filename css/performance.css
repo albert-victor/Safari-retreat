@@ -50,15 +50,7 @@ picture {
   will-change: transform;
 }
 
-.reveal:not(.is-visible),
-.reveal-stagger:not(.is-visible) > * {
-  will-change: transform, opacity;
-}
-
-.reveal.is-visible,
-.reveal-stagger.is-visible > * {
-  will-change: auto;
-}
+/* Avoid will-change on every card - causes scroll jank on long pages */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-swiper .swiper-slide-active .hero-slide__frame {
